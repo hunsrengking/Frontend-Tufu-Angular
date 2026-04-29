@@ -1,0 +1,14 @@
+<div class="layout-wrapper" [class.sidebar-collapsed]="isSidebarCollapsed">
+  <app-sidebar [class.collapsed]="isSidebarCollapsed"></app-sidebar>
+  
+  <!-- Overlay for mobile when sidebar is open -->
+  <div class="sidebar-overlay" *ngIf="!isSidebarCollapsed" (click)="toggleSidebar()"></div>
+
+  <div class="main-content">
+    <app-navbar (toggleSidebar)="toggleSidebar()"></app-navbar>
+
+    <div class="content-area">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

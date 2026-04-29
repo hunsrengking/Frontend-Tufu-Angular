@@ -1,0 +1,41 @@
+<nav class="premium-navbar">
+  <div class="navbar-left">
+    <button class="icon-btn toggle-btn" (click)="toggleSidebar.emit()">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <div class="search-bar">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" placeholder="Search anywhere..." />
+    </div>
+  </div>
+
+  <div class="navbar-right">
+    <button class="icon-btn notification-btn">
+      <i class="fa-regular fa-bell"></i>
+      <span class="notification-badge">3</span>
+    </button>
+
+    <div class="user-profile" (click)="toggleDropdown($event)">
+      <button class="profile-trigger" type="button">
+        <div class="avatar">
+          <img src="https://ui-avatars.com/api/?name=Admin+User&background=4f46e5&color=fff" />
+        </div>
+      </button>
+
+      <div class="dropdown-menu" *ngIf="isDropdownOpen()">
+        <a routerLink="/users/" (click)="closeDropdown()">
+          <i class="fa-regular fa-user"></i> Profile
+        </a>
+
+        <a routerLink="/settings" (click)="closeDropdown()">
+          <i class="fa-solid fa-gear"></i> Settings
+        </a>
+
+        <a routerLink="/login" (click)="closeDropdown()">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>

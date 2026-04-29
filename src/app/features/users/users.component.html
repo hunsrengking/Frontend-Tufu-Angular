@@ -1,0 +1,72 @@
+<div class="page-container">
+  <div class="page-header">
+    <div>
+      <h2 class="page-title">Users Management</h2>
+      <p class="page-subtitle">View, add, and manage your platform users.</p>
+    </div>
+    <button class="btn btn-primary" routerLink="/users/create">
+      <i class="fa-solid fa-plus"></i>
+      Create User
+    </button>
+  </div>
+
+  <div class="table-panel shadow-panel">
+    <div class="panel-header border-bottom">
+      <div class="search-wrapper">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search users..." />
+      </div>
+      <div class="panel-actions">
+        <button class="btn-outline">
+          <i class="fa-solid fa-filter"></i>
+          Filter
+        </button>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table class="modern-table">
+        <thead>
+          <tr>
+            <th>User</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of users; let i = index">
+            <td>
+              <div class="customer-info">
+                <div class="avatar bg-gradient-{{(i % 4) + 1}}">{{ user.name.charAt(0) }}</div>
+                <span class="fw-bold text-dark">{{ user.name }}</span>
+              </div>
+            </td>
+            <td>{{ user.email }}</td>
+            <td><span class="role-badge">{{ user.role }}</span></td>
+            <td>
+              <span class="status-badge" [class.success]="user.status === 'Active'"
+                [class.danger]="user.status !== 'Active'">
+                {{ user.status }}
+              </span>
+            </td>
+            <td>
+              <div class="action-buttons">
+                <button class="icon-action text-blue" title="View" [routerLink]="['/users', user.id]">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+                <button class="icon-action text-indigo" title="Edit" [routerLink]="['/users/edit', user.id]">
+                  <i class="fa-solid fa-pen"></i>
+                </button>
+                <button class="icon-action text-red" title="Delete">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

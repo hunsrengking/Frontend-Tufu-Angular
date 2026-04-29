@@ -1,0 +1,102 @@
+<div class="page-container">
+  <div class="page-header">
+    <div>
+      <div class="breadcrumb">
+        <a routerLink="/users">Users</a>
+        <span class="separator">/</span>
+        <span class="current">User Profile</span>
+      </div>
+      <h2 class="page-title">User Profile</h2>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-outline" routerLink="/users">Back to List</button>
+      <button class="btn btn-primary" [routerLink]="['/users/edit', userId || '1']">
+        <i class="fa-solid fa-pen"></i>
+        Edit User
+      </button>
+    </div>
+  </div>
+
+  <div class="profile-layout">
+    <!-- Left Column: User Summary Card -->
+    <div class="profile-sidebar">
+      <div class="shadow-panel user-summary-card">
+        <div class="avatar-large bg-gradient-1">{{ user.name.charAt(0) }}</div>
+        <h3 class="user-name">{{ user.name }}</h3>
+        <p class="user-role-text">{{ user.role }}</p>
+        <div class="user-status mt-2">
+          <span class="status-badge" [class.success]="user.status === 'Active'">{{ user.status }}</span>
+        </div>
+        
+        <hr class="divider" />
+        
+        <div class="info-list">
+          <div class="info-item">
+            <i class="fa-regular fa-envelope info-icon" style="font-size: 1.1rem"></i>
+            <span>{{ user.email }}</span>
+          </div>
+          <div class="info-item">
+            <i class="fa-solid fa-phone info-icon" style="font-size: 1.1rem"></i>
+            <span>{{ user.phone }}</span>
+          </div>
+          <div class="info-item">
+            <i class="fa-solid fa-location-dot info-icon" style="font-size: 1.1rem"></i>
+            <span>{{ user.location }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Details & Activity -->
+    <div class="profile-main">
+      <div class="shadow-panel mb-4">
+        <h3 class="panel-title border-bottom">Account Information</h3>
+        <div class="detail-grid">
+          <div class="detail-item">
+            <span class="detail-label">User ID</span>
+            <span class="detail-value">#{{ user.id.padStart(5, '0') }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Join Date</span>
+            <span class="detail-value">{{ user.joinDate }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Last Login</span>
+            <span class="detail-value">{{ user.lastLogin }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Storage Used</span>
+            <span class="detail-value">{{ user.storageUsed }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="shadow-panel">
+        <h3 class="panel-title border-bottom">Recent Activity</h3>
+        <div class="activity-timeline">
+          <div class="timeline-item">
+            <div class="timeline-marker bg-green"></div>
+            <div class="timeline-content">
+              <p class="timeline-text">Logged in from new device (MacBook Pro)</p>
+              <span class="timeline-time">Today, 09:32 AM</span>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-marker bg-blue"></div>
+            <div class="timeline-content">
+              <p class="timeline-text">Updated profile settings</p>
+              <span class="timeline-time">Yesterday, 14:15 PM</span>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-marker bg-purple"></div>
+            <div class="timeline-content">
+              <p class="timeline-text">Created a new project "Q4 Marketing"</p>
+              <span class="timeline-time">Oct 26, 2023</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

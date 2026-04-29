@@ -1,0 +1,86 @@
+<div class="page-container">
+  <div class="page-header">
+    <div>
+      <div class="breadcrumb">
+        <a routerLink="/users">Users</a>
+        <span class="separator">/</span>
+        <span class="current">{{ isEditMode ? 'Edit User' : 'Create User' }}</span>
+      </div>
+      <h2 class="page-title">{{ isEditMode ? 'Edit User Profile' : 'Add New User' }}</h2>
+      <p class="page-subtitle">{{ isEditMode ? 'Update the details for this user.' : 'Create a new user account with role permissions.' }}</p>
+    </div>
+    
+  </div>
+
+  <div class="form-panel shadow-panel">
+    <form class="user-form" [formGroup]="userForm" (ngSubmit)="onSubmit()">
+      <div class="form-section">
+        <h3 class="section-title">Personal Information</h3>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" formControlName="firstName" placeholder="e.g. Jane"
+              [ngClass]="{ 'is-invalid': isSubmitted && f['firstName'].errors }" />
+            <div *ngIf="isSubmitted && f['firstName'].errors" class="invalid-feedback">
+              <span *ngIf="f['firstName'].errors['required']">First name is required.</span>
+              <span *ngIf="f['firstName'].errors['minlength']">Must be at least 2 characters.</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" formControlName="lastName" placeholder="e.g. Doe"
+              [ngClass]="{ 'is-invalid': isSubmitted && f['lastName'].errors }" />
+            <div *ngIf="isSubmitted && f['lastName'].errors" class="invalid-feedback">
+              <span *ngIf="f['lastName'].errors['required']">Last name is required.</span>
+              <span *ngIf="f['lastName'].errors['minlength']">Must be at least 2 characters.</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" formControlName="email" placeholder="jane.doe@example.com"
+            [ngClass]="{ 'is-invalid': isSubmitted && f['email'].errors }" />
+          <div *ngIf="isSubmitted && f['email'].errors" class="invalid-feedback">
+            <span *ngIf="f['email'].errors['required']">Email address is required.</span>
+            <span *ngIf="f['email'].errors['email']">Must be a valid email address.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section border-top">
+        <h3 class="section-title">Account Settings</h3>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="role">Role</label>
+            <select id="role" formControlName="role" [ngClass]="{ 'is-invalid': isSubmitted && f['role'].errors }">
+              <option value="user">Standard User</option>
+              <option value="editor">Editor</option>
+              <option value="admin">Administrator</option>
+            </select>
+            <div *ngIf="isSubmitted && f['role'].errors" class="invalid-feedback">
+              <span *ngIf="f['role'].errors['required']">Role is required.</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="status">Status</label>
+            <select id="status" formControlName="status" [ngClass]="{ 'is-invalid': isSubmitted && f['status'].errors }">
+              <option value="active">Active</option>
+              <option value="suspended">Suspended</option>
+              <option value="inactive">Inactive</option>
+            </select>
+            <div *ngIf="isSubmitted && f['status'].errors" class="invalid-feedback">
+              <span *ngIf="f['status'].errors['required']">Status is required.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="form-actions-center">
+        <button type="button" class="btn btn-outline" routerLink="/users">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save User</button>
+      </div>
+    </form>
+  </div>
+</div>

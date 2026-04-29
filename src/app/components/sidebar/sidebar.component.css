@@ -1,0 +1,186 @@
+:host {
+  display: block;
+  height: 100vh;
+}
+
+.premium-sidebar {
+  width: 260px;
+  height: 100vh;
+  background: #ffffff;
+  border-right: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 50;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.sidebar-header {
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 72px;
+  box-sizing: border-box;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+}
+
+.logo-icon {
+  background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
+  color: white;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 6px rgba(79, 70, 229, 0.2);
+}
+
+.brand-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.sidebar-menu {
+  padding: 1.5rem 1rem;
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.menu-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+  font-weight: 600;
+  margin: 0 0 0.5rem 1rem;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  color: #64748b;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.menu-icon {
+  color: #94a3b8;
+  transition: color 0.2s;
+}
+
+.menu-item:hover {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.menu-item:hover .menu-icon {
+  color: #4f46e5;
+}
+
+.menu-item.active {
+  background: #eef2ff;
+  color: #4f46e5;
+  font-weight: 600;
+}
+
+.menu-item.active .menu-icon {
+  color: #4f46e5;
+}
+
+.sidebar-footer {
+  padding: 1.5rem;
+  border-top: 1px solid rgba(226, 232, 240, 0.5);
+}
+
+.storage-card {
+  background: #f8fafc;
+  padding: 1rem;
+  border-radius: 1rem;
+  border: 1px solid #e2e8f0;
+}
+
+.storage-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #334155;
+  margin: 0 0 0.5rem 0;
+}
+
+.progress-bar {
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 9999px;
+  margin-bottom: 0.5rem;
+  overflow: hidden;
+}
+
+.progress {
+  height: 100%;
+  background: linear-gradient(90deg, #4f46e5, #818cf8);
+  border-radius: 9999px;
+}
+
+.storage-details {
+  font-size: 0.75rem;
+  color: #64748b;
+  margin: 0;
+}
+
+/* Collapsed State Styles */
+:host(.collapsed) .premium-sidebar {
+  width: 80px;
+}
+
+:host(.collapsed) .brand-name,
+:host(.collapsed) .menu-label,
+:host(.collapsed) .menu-item span,
+:host(.collapsed) .sidebar-footer {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  position: absolute;
+  white-space: nowrap;
+}
+
+:host(.collapsed) .menu-item {
+  justify-content: center;
+  padding: 0.75rem 0;
+}
+
+:host(.collapsed) .sidebar-header {
+  justify-content: center;
+  padding: 1.5rem 0;
+}
+
+:host(.collapsed) .logo-icon {
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .premium-sidebar {
+    transform: translateX(-100%);
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+  }
+  
+  /* On mobile, if collapsed is FALSE, we show the sidebar (override default mobile hidden state) */
+  :host(:not(.collapsed)) .premium-sidebar {
+    transform: translateX(0);
+    width: 260px;
+  }
+}
