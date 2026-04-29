@@ -1,6 +1,6 @@
-import { Component, HostListener, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit, Inject, PLATFORM_ID } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { NgIf } from '@angular/common';
+import { NgIf, isPlatformBrowser } from '@angular/common';
 import { NavbarComponent } from '../components/navbar/navbar.component';
 import { SidebarComponent } from '../components/sidebar/sidebar.component';
 
@@ -14,6 +14,8 @@ import { SidebarComponent } from '../components/sidebar/sidebar.component';
 export class MainLayoutComponent implements OnInit {
   isSidebarCollapsed = false;
 
+  constructor(@Inject(PLATFORM_ID) private platformId: Object) {}
+
   ngOnInit() {
     this.checkScreenSize();
   }
@@ -24,7 +26,7 @@ export class MainLayoutComponent implements OnInit {
   }
 
   checkScreenSize() {
-    if (window.innerWidth <= 768) {
+    if (isPlatformBrowser(this.platformId) && window.innerWidth <= 768) {
       this.isSidebarCollapsed = true; // Auto hide on mobile
     }
   }
