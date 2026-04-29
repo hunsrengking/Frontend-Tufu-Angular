@@ -1,53 +1,57 @@
-<div class="login-wrapper">
-  <div class="login-container">
+<div class="login-container">
+  <!-- Language top right, outside login form -->
+  <div class="language-selector">
+    <label for="language">Change language:</label>
+    <select id="language">
+      <option value="english">English</option>
+      <option value="khmer">Khmer</option>
+    </select>
+  </div>
+
+  <div class="login-form">
     <div class="login-left">
-      <div class="brand">
-        <div class="logo">
-          <i class="fa-solid fa-layer-group" style="font-size: 1.5rem"></i>
+      <!-- Logo center -->
+      <div class="logo-box">
+        <img src="logo-tufu.png" alt="TUFU Logo" class="logo-img" />
+      </div>
+
+      <div class="title">Login</div>
+      <br />
+
+      <form id="loginForm">
+        <div class="input-box">
+          <i class="fas fa-user input-icon"></i>
+          <input
+            type="text"
+            class="form-control"
+            id="username"
+            placeholder="Username"
+            required
+          />
         </div>
-        <h2>Tufu</h2>
-      </div>
-      <div class="illustration">
-        <h3>Manage your business with ease.</h3>
-        <p>Access the premium dashboard to control your products, users, and revenue.</p>
-      </div>
-    </div>
-    
-    <div class="login-right">
-      <div class="login-form-wrapper">
-        <h2 class="form-title">Welcome back</h2>
-        <p class="form-subtitle">Please enter your details to sign in.</p>
-        
-        <form class="login-form">
-          <div class="input-group">
-            <label for="email">Email</label>
-            <div class="input-with-icon">
-              <i class="fa-regular fa-envelope input-icon"></i>
-              <input type="email" id="email" placeholder="admin@example.com" value="admin@gmail.com" />
-            </div>
-          </div>
-          
-          <div class="input-group">
-            <label for="password">Password</label>
-            <div class="input-with-icon">
-              <i class="fa-solid fa-lock input-icon"></i>
-              <input type="password" id="password" placeholder="••••••••" value="password" />
-            </div>
-          </div>
-          
-          <div class="form-actions">
-            <label class="remember-me">
-              <input type="checkbox" checked />
-              <span>Remember me</span>
-            </label>
-            <a href="#" class="forgot-password">Forgot password?</a>
-          </div>
-          
-          <button type="button" class="btn-submit" routerLink="/dashboard">Sign In</button>
-        </form>
-        
-        <p class="signup-prompt">Don't have an account? <a href="#">Sign up</a></p>
-      </div>
+
+        <div class="input-box">
+          <i class="fas fa-lock input-icon"></i>
+          <input
+            type="password"
+            class="form-control"
+            id="password"
+            placeholder="Password"
+            required
+          />
+        </div>
+
+        <div class="text-center">
+          <button type="submit" class="btn btn-primary" id="loginBtn">
+            <span class="btn-text">Login</span>
+            <span
+              class="spinner-border spinner-border-sm d-none"
+              role="status"
+              aria-hidden="true"
+            ></span>
+          </button>
+        </div>
+      </form>
     </div>
   </div>
 </div>

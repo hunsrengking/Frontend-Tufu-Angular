@@ -8,8 +8,8 @@ import { LoginComponent } from './features/auth/login.component';
 import { HomeComponent } from './features/home/home.component';
 
 export const routes: Routes = [
-  { path: 'login', component: LoginComponent, title: 'Login | Tufu' },
-  { path: 'home', component: HomeComponent, title: 'Home | Tufu' },
+  { path: 'login', component: LoginComponent, title: 'Login' },
+  { path: 'home', component: HomeComponent, title: 'Home' },
   {
     path: '',
     component: MainLayoutComponent,
