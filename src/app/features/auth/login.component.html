@@ -18,13 +18,19 @@
       <div class="title">Login</div>
       <br />
 
-      <form id="loginForm">
+      <form id="loginForm" (ngSubmit)="login()">
+        <div *ngIf="errorMessage" class="error-alert">
+          <i class="fas fa-exclamation-circle"></i> {{ errorMessage }}
+        </div>
+
         <div class="input-box">
           <i class="fas fa-user input-icon"></i>
           <input
             type="text"
             class="form-control"
             id="username"
+            name="username"
+            [(ngModel)]="username"
             placeholder="Username"
             required
           />
@@ -36,6 +42,8 @@
             type="password"
             class="form-control"
             id="password"
+            name="password"
+            [(ngModel)]="password"
             placeholder="Password"
             required
           />

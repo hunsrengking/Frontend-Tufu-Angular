@@ -6,6 +6,7 @@ import { UserFormComponent } from './features/users/user-form.component';
 import { UserDetailComponent } from './features/users/user-detail.component';
 import { LoginComponent } from './features/auth/login.component';
 import { HomeComponent } from './features/home/home.component';
+import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent, title: 'Login' },
@@ -13,6 +14,7 @@ export const routes: Routes = [
   {
     path: '',
     component: MainLayoutComponent,
+    canActivate: [authGuard],
     children: [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       { path: 'dashboard', component: DashboardComponent, title: 'Dashboard' },

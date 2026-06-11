@@ -39,16 +39,16 @@
           <tr *ngFor="let user of users; let i = index">
             <td>
               <div class="customer-info">
-                <div class="avatar bg-gradient-{{(i % 4) + 1}}">{{ user.name.charAt(0) }}</div>
-                <span class="fw-bold text-dark">{{ user.name }}</span>
+                <div class="avatar bg-gradient-{{(i % 4) + 1}}">{{ (user.firstname || user.username || '').charAt(0) }}</div>
+                <span class="fw-bold text-dark">{{ user.firstname }} {{ user.lastname }}</span>
               </div>
             </td>
             <td>{{ user.email }}</td>
-            <td><span class="role-badge">{{ user.role }}</span></td>
+            <td><span class="role-badge">{{ getRoleName(user.roleId) }}</span></td>
             <td>
-              <span class="status-badge" [class.success]="user.status === 'Active'"
-                [class.danger]="user.status !== 'Active'">
-                {{ user.status }}
+              <span class="status-badge" [class.success]="user.enabled"
+                [class.danger]="!user.enabled">
+                {{ user.enabled ? 'Active' : 'Inactive' }}
               </span>
             </td>
             <td>
@@ -59,7 +59,7 @@
                 <button class="icon-action text-indigo" title="Edit" [routerLink]="['/users/edit', user.id]">
                   <i class="fa-solid fa-pen"></i>
                 </button>
-                <button class="icon-action text-red" title="Delete">
+                <button class="icon-action text-red" title="Delete" (click)="user.id && deleteUser(user.id)">
                   <i class="fa-solid fa-trash"></i>
                 </button>
               </div>

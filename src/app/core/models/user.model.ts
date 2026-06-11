@@ -1,6 +1,12 @@
 export interface User {
-  id: number;
-  name: string;
+  id?: number;
+  username: string;
+  firstname: string;
+  lastname: string;
   email: string;
-  phone?: string;
-}
+  password?: string;
+  roleId?: number;
+  enabled?: boolean;
+  isLock?: boolean;
+  StaffId?: number;
+}

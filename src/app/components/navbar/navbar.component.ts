@@ -1,6 +1,7 @@
 import { Component, Output, EventEmitter, HostListener, ElementRef, signal, ChangeDetectorRef } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgIf } from '@angular/common';
+import { AuthService } from '../../core/services/auth.service';
 
 @Component({
   selector: 'app-navbar',
@@ -14,7 +15,11 @@ export class NavbarComponent {
 
   isDropdownOpen = signal(false);
 
-  constructor(private eRef: ElementRef, private cdr: ChangeDetectorRef) {}
+  constructor(
+    private eRef: ElementRef,
+    private cdr: ChangeDetectorRef,
+    private authService: AuthService
+  ) {}
 
   toggleDropdown(event: Event) {
     event.stopPropagation();
@@ -27,10 +32,16 @@ export class NavbarComponent {
     this.isDropdownOpen.set(false);
   }
 
+  logout(event: Event) {
+    event.preventDefault();
+    this.authService.logout();
+    this.closeDropdown();
+  }
+
   @HostListener('document:click', ['$event'])
   clickOutside(event: Event) {
     if (!this.eRef.nativeElement.contains(event.target)) {
       this.isDropdownOpen.set(false);
     }
   }
-}
+}

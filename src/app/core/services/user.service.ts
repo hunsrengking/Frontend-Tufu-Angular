@@ -12,6 +12,10 @@ export class UserService {
         return this.apiService.get<User[]>('users');
     }
 
+    getUserById(id: number) {
+        return this.apiService.get<User>(`users/${id}`);
+    }
+
     createUser(user: User) {
         return this.apiService.post<User>('users', user);
     }

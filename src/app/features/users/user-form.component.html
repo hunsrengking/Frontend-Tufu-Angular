@@ -9,78 +9,139 @@
       <h2 class="page-title">{{ isEditMode ? 'Edit User Profile' : 'Add New User' }}</h2>
       <p class="page-subtitle">{{ isEditMode ? 'Update the details for this user.' : 'Create a new user account with role permissions.' }}</p>
     </div>
-    
   </div>
 
   <div class="form-panel shadow-panel">
-    <form class="user-form" [formGroup]="userForm" (ngSubmit)="onSubmit()">
-      <div class="form-section">
-        <h3 class="section-title">Personal Information</h3>
+    <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+      <div class="image-form-container">
         
-        <div class="form-row">
-          <div class="form-group">
-            <label for="firstName">First Name</label>
-            <input type="text" id="firstName" formControlName="firstName" placeholder="e.g. Jane"
-              [ngClass]="{ 'is-invalid': isSubmitted && f['firstName'].errors }" />
-            <div *ngIf="isSubmitted && f['firstName'].errors" class="invalid-feedback">
-              <span *ngIf="f['firstName'].errors['required']">First name is required.</span>
-              <span *ngIf="f['firstName'].errors['minlength']">Must be at least 2 characters.</span>
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="lastName">Last Name</label>
-            <input type="text" id="lastName" formControlName="lastName" placeholder="e.g. Doe"
-              [ngClass]="{ 'is-invalid': isSubmitted && f['lastName'].errors }" />
-            <div *ngIf="isSubmitted && f['lastName'].errors" class="invalid-feedback">
-              <span *ngIf="f['lastName'].errors['required']">Last name is required.</span>
-              <span *ngIf="f['lastName'].errors['minlength']">Must be at least 2 characters.</span>
-            </div>
+        <!-- Username -->
+        <div class="image-form-row">
+          <label for="username">Username*</label>
+          <div class="input-wrapper">
+            <input type="text" id="username" formControlName="username" />
+            <div *ngIf="isSubmitted && f['username'].errors" class="error-text">Username is required.</div>
           </div>
         </div>
-        
-        <div class="form-group">
-          <label for="email">Email Address</label>
-          <input type="email" id="email" formControlName="email" placeholder="jane.doe@example.com"
-            [ngClass]="{ 'is-invalid': isSubmitted && f['email'].errors }" />
-          <div *ngIf="isSubmitted && f['email'].errors" class="invalid-feedback">
-            <span *ngIf="f['email'].errors['required']">Email address is required.</span>
-            <span *ngIf="f['email'].errors['email']">Must be a valid email address.</span>
-          </div>
-        </div>
-      </div>
 
-      <div class="form-section border-top">
-        <h3 class="section-title">Account Settings</h3>
-        
-        <div class="form-row">
-          <div class="form-group">
-            <label for="role">Role</label>
-            <select id="role" formControlName="role" [ngClass]="{ 'is-invalid': isSubmitted && f['role'].errors }">
-              <option value="user">Standard User</option>
-              <option value="editor">Editor</option>
-              <option value="admin">Administrator</option>
-            </select>
-            <div *ngIf="isSubmitted && f['role'].errors" class="invalid-feedback">
-              <span *ngIf="f['role'].errors['required']">Role is required.</span>
-            </div>
+        <!-- First name -->
+        <div class="image-form-row">
+          <label for="firstName">First name*</label>
+          <div class="input-wrapper">
+            <input type="text" id="firstName" formControlName="firstName" />
+            <div *ngIf="isSubmitted && f['firstName'].errors" class="error-text">First name is required.</div>
           </div>
-          <div class="form-group">
-            <label for="status">Status</label>
-            <select id="status" formControlName="status" [ngClass]="{ 'is-invalid': isSubmitted && f['status'].errors }">
-              <option value="active">Active</option>
-              <option value="suspended">Suspended</option>
-              <option value="inactive">Inactive</option>
-            </select>
-            <div *ngIf="isSubmitted && f['status'].errors" class="invalid-feedback">
-              <span *ngIf="f['status'].errors['required']">Status is required.</span>
+        </div>
+
+        <!-- Last name -->
+        <div class="image-form-row">
+          <label for="lastName">Last name*</label>
+          <div class="input-wrapper">
+            <input type="text" id="lastName" formControlName="lastName" />
+            <div *ngIf="isSubmitted && f['lastName'].errors" class="error-text">Last name is required.</div>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="image-form-row">
+          <label for="email">Email</label>
+          <div class="input-wrapper">
+            <input type="email" id="email" formControlName="email" />
+            <div *ngIf="isSubmitted && f['email'].errors" class="error-text">Must be a valid email.</div>
+          </div>
+        </div>
+
+        <!-- Checkboxes row -->
+        <div class="checkbox-row">
+          <div class="checkbox-group">
+            <input type="checkbox" id="autoGeneratePassword" formControlName="autoGeneratePassword" (change)="togglePasswordFields()" />
+            <label for="autoGeneratePassword">Auto generate password</label>
+          </div>
+          <div class="checkbox-group">
+            <label for="overridePasswordPolicy">Override password expiry policy ? <i class="fa-regular fa-circle-question" title="Bypasses standard policy restrictions"></i></label>
+            <input type="checkbox" id="overridePasswordPolicy" formControlName="overridePasswordPolicy" />
+          </div>
+        </div>
+
+        <!-- Password (hidden if auto-generate is active) -->
+        <div class="image-form-row" *ngIf="!userForm.get('autoGeneratePassword')?.value">
+          <label for="password">Password*</label>
+          <div class="input-wrapper">
+            <input type="password" id="password" formControlName="password" />
+            <div *ngIf="isSubmitted && f['password'].errors" class="error-text">Password is required (min 3 chars).</div>
+          </div>
+        </div>
+
+        <!-- Repeat Password -->
+        <div class="image-form-row" *ngIf="!userForm.get('autoGeneratePassword')?.value">
+          <label for="repeatPassword">Repeat password*</label>
+          <div class="input-wrapper">
+            <input type="password" id="repeatPassword" formControlName="repeatPassword" />
+            <div *ngIf="isSubmitted && f['repeatPassword'].errors" class="error-text">
+              <span *ngIf="f['repeatPassword'].errors['required']">Repeat password is required.</span>
+              <span *ngIf="f['repeatPassword'].errors['passwordMismatch']">Passwords do not match.</span>
             </div>
           </div>
         </div>
-      </div>
-      <div class="form-actions-center">
-        <button type="button" class="btn btn-outline" routerLink="/users">Cancel</button>
-        <button type="submit" class="btn btn-primary">Save User</button>
+
+        <!-- Office -->
+        <!-- <div class="image-form-row">
+          <label for="office">Office*</label>
+          <div class="input-wrapper">
+            <select id="office" formControlName="office">
+              <option value="">--Select Office--</option>
+              <option value="Head Office">Head Office</option>
+              <option value="Phnom Penh Branch">Phnom Penh Branch</option>
+              <option value="Siem Reap Branch">Siem Reap Branch</option>
+            </select>
+            <div *ngIf="isSubmitted && f['office'].errors" class="error-text">Office selection is required.</div>
+          </div>
+        </div> -->
+
+        <!-- Staff -->
+        <div class="image-form-row">
+          <label for="staff">Staff</label>
+          <div class="input-wrapper">
+            <select id="staff" formControlName="staff">
+              <option value="">--Select Staff--</option>
+              <option value="1">Hun Sreng</option>
+              <option value="2">John Doe (Editor Staff)</option>
+              <option value="3">Jane Smith (User Staff)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Dual List for Roles -->
+        <div class="roles-transfer-container">
+          <div class="roles-box-wrapper">
+            <label class="roles-list-label">Available Roles</label>
+            <select multiple class="roles-select-box" [(ngModel)]="selectedAvailable" [ngModelOptions]="{standalone: true}">
+              <option *ngFor="let role of availableRoles" [value]="role">{{role}}</option>
+            </select>
+          </div>
+
+          <div class="roles-buttons-wrapper">
+            <button type="button" class="btn-transfer" (click)="moveRight()">»</button>
+            <button type="button" class="btn-transfer" (click)="moveLeft()">«</button>
+          </div>
+
+          <div class="roles-box-wrapper">
+            <label class="roles-list-label">Selected Roles*</label>
+            <select multiple class="roles-select-box" [(ngModel)]="selectedSelected" [ngModelOptions]="{standalone: true}">
+              <option *ngFor="let role of selectedRoles" [value]="role">{{role}}</option>
+            </select>
+            <div *ngIf="isSubmitted && selectedRoles.length === 0" class="error-text">At least one role must be selected.</div>
+          </div>
+        </div>
+
+        <!-- Cancel and Submit Buttons -->
+        <div class="form-actions-row">
+          <a class="btn-cancel" routerLink="/users">CANCEL</a>
+          <button type="submit" class="btn-submit">SUBMIT</button>
+        </div>
       </div>
     </form>
   </div>
 </div>
+
+

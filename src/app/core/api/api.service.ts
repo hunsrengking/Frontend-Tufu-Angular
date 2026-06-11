@@ -5,7 +5,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
     providedIn: 'root'
 })
 export class ApiService {
-    private apiUrl = 'http://localhost:8000/api';
+    private apiUrl = 'http://localhost:8080/api';
 
     constructor(private http: HttpClient) { }
 
@@ -34,7 +34,10 @@ export class ApiService {
     }
 
     private getHeaders() {
-        const token = localStorage.getItem('token');
+        let token: string | null = null;
+        if (typeof window !== 'undefined' && typeof localStorage !== 'undefined') {
+            token = localStorage.getItem('token');
+        }
 
         return new HttpHeaders({
             Authorization: token ? `Bearer ${token}` : ''

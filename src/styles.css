@@ -6,18 +6,59 @@ body {
   background: #f4f6f9;
 }
 
-.btn-primary {
+/* User form input styles */
+.user-form input,
+.user-form textarea,
+.user-form select {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.85rem 1rem;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 0.75rem;
+  color: #0f172a;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  font-family: inherit;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.user-form input::placeholder,
+.user-form textarea::placeholder {
+  color: #94a3b8;
+}
+
+.user-form input:focus,
+.user-form textarea:focus,
+.user-form select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+}
+
+.user-form select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, #64748b 50%),
+    linear-gradient(135deg, #64748b 50%, transparent 50%);
+  background-position: calc(100% - 1rem) calc(1em + 2px), calc(100% - 0.85rem) calc(1em + 2px);
+  background-size: 0.5rem 0.5rem, 0.5rem 0.5rem;
+  background-repeat: no-repeat;
+  padding-right: 2.5rem;
+}
+
+/* .btn-primary {
   background-color: #06024d;
   color: white;
   border: none;
-}
+} */
 
-.btn-primary:hover {
-  background-color: #dbd9ed;
+/* .btn-primary:hover {
+  background-color: #3d2fb7;
   transform: translateY(-2px);
   box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
-}
-
+} */
+/* 
 .btn-outline {
   background: transparent;
   border: 1px solid #e2e8f0;
@@ -36,4 +77,4 @@ body {
 .btn-outline:hover {
   background: #f8fafc;
   color: #0f172a;
-}
+} */

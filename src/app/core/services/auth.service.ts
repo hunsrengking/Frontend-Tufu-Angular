@@ -13,19 +13,26 @@ export class AuthService {
     ) { }
 
     login(data: LoginRequest) {
-        return this.apiService.post<any>('login', data);
+        return this.apiService.post<any>('auth/login', data);
     }
 
     saveToken(token: string) {
-        localStorage.setItem('token', token);
+        if (typeof window !== 'undefined' && typeof localStorage !== 'undefined') {
+            localStorage.setItem('token', token);
+        }
     }
 
     isLoggedIn(): boolean {
-        return !!localStorage.getItem('token');
+        if (typeof window !== 'undefined' && typeof localStorage !== 'undefined') {
+            return !!localStorage.getItem('token');
+        }
+        return false;
     }
 
     logout() {
-        localStorage.removeItem('token');
+        if (typeof window !== 'undefined' && typeof localStorage !== 'undefined') {
+            localStorage.removeItem('token');
+        }
         this.router.navigate(['/login']);
     }
 }

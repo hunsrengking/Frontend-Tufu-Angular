@@ -3,6 +3,7 @@ import { provideRouter, TitleStrategy, RouterStateSnapshot } from '@angular/rout
 import { Title } from '@angular/platform-browser';
 import { routes } from './app.routes';
 import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
+import { provideHttpClient, withFetch } from '@angular/common/http';
 
 @Injectable({ providedIn: 'root' })
 export class TemplatePageTitleStrategy extends TitleStrategy {
@@ -24,7 +25,9 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes), 
+    provideHttpClient(withFetch()),
     provideClientHydration(withEventReplay()),
     { provide: TitleStrategy, useClass: TemplatePageTitleStrategy }
   ]
 };
+
