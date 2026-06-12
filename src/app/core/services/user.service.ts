@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { ApiService } from '../api/api.service';
-import { User } from '../models/user.model';
+import { User, CreateUserRequest } from '../models/user.model';
 
 @Injectable({
     providedIn: 'root'
@@ -16,7 +16,7 @@ export class UserService {
         return this.apiService.get<User>(`users/${id}`);
     }
 
-    createUser(user: User) {
+    createUser(user: CreateUserRequest) {
         return this.apiService.post<User>('users', user);
     }
 

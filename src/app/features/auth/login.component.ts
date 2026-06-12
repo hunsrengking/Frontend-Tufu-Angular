@@ -15,6 +15,7 @@ export class LoginComponent {
   username = '';
   password = '';
   errorMessage = '';
+  isLoading = false;
 
   constructor(
     private authService: AuthService,
@@ -27,12 +28,16 @@ export class LoginComponent {
       password: this.password
     };
 
+    this.isLoading = true;
+    this.errorMessage = '';
     this.authService.login(data).subscribe({
       next: (res) => {
+        this.isLoading = false;
         this.authService.saveToken(res.token);
         this.router.navigate(['/dashboard']);
       },
       error: () => {
+        this.isLoading = false;
         this.errorMessage = 'Invalid username or password';
       }
     });

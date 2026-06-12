@@ -1,9 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, inject } from '@angular/core';
 import { RouterLink, ActivatedRoute, Router } from '@angular/router';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators, FormsModule } from '@angular/forms';
 import { NgIf, NgFor } from '@angular/common';
 import { UserService } from '../../core/services/user.service';
-import { User } from '../../core/models/user.model';
+import { RoleService } from '../../core/services/role.service';
+import { User, CreateUserRequest } from '../../core/models/user.model';
+import { Role } from '../../core/models/role.model';
 
 @Component({
   selector: 'app-user-form',
@@ -13,6 +15,13 @@ import { User } from '../../core/models/user.model';
   styleUrl: './users.component.css'
 })
 export class UserFormComponent implements OnInit {
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
+  private fb = inject(FormBuilder);
+  private userService = inject(UserService);
+  private roleService = inject(RoleService);
+  private cdr = inject(ChangeDetectorRef);
+
   isEditMode = false;
   userId: string | null = null;
   userForm!: FormGroup;
@@ -20,52 +29,16 @@ export class UserFormComponent implements OnInit {
   existingUser: User | null = null;
 
   // Dual list box for roles
-  availableRoles = ['Super user', 'Read only', 'Cleark', 'Tellers'];
+  availableRoles: string[] = [];
   selectedRoles: string[] = [];
   selectedAvailable: string[] = [];
   selectedSelected: string[] = [];
-
-  constructor(
-    private route: ActivatedRoute,
-    private router: Router,
-    private fb: FormBuilder,
-    private userService: UserService
-  ) {}
+  private allRoles: Role[] = [];
 
   ngOnInit(): void {
     this.initForm();
     this.userId = this.route.snapshot.paramMap.get('id');
-    
-    if (this.userId) {
-      this.isEditMode = true;
-      this.userService.getUserById(Number(this.userId)).subscribe({
-        next: (user) => {
-          this.existingUser = user;
-          
-          // Map user roleId to Selected list
-          const mappedRole = this.getRoleName(user.roleId);
-          this.selectedRoles = [mappedRole];
-          this.availableRoles = this.availableRoles.filter(r => r !== mappedRole);
-
-          this.userForm.patchValue({
-            username: user.username,
-            firstName: user.firstname,
-            lastName: user.lastname,
-            email: user.email,
-            autoGeneratePassword: true, // true by default when editing
-            overridePasswordPolicy: false,
-            office: 'Head Office', // Default placeholder
-            staff: user.StaffId ? user.StaffId.toString() : ''
-          });
-          this.togglePasswordFields();
-        },
-        error: (err) => {
-          console.error('Failed to load user for edit:', err);
-        }
-      });
-    } else {
-      this.togglePasswordFields();
-    }
+    this.loadRolesAndUser();
   }
 
   initForm(): void {
@@ -80,6 +53,57 @@ export class UserFormComponent implements OnInit {
       repeatPassword: [''],
       office: ['', Validators.required],
       staff: ['']
+    });
+  }
+
+  loadRolesAndUser(): void {
+    this.roleService.getRoles().subscribe({
+      next: (rolesData) => {
+        this.allRoles = rolesData;
+
+        if (this.userId) {
+          this.isEditMode = true;
+          this.userService.getUserById(Number(this.userId)).subscribe({
+            next: (user) => {
+              this.existingUser = user;
+
+              // Map user roleId to Selected list
+              const userRoleId = user.roleId;
+              const matchedRole = this.allRoles.find(r => r.id === userRoleId);
+              if (matchedRole) {
+                this.selectedRoles = [matchedRole.name];
+                this.availableRoles = this.allRoles.filter(r => r.id !== userRoleId).map(r => r.name);
+              } else {
+                this.selectedRoles = [];
+                this.availableRoles = this.allRoles.map(r => r.name);
+              }
+
+              this.userForm.patchValue({
+                username: user.username,
+                firstName: user.firstname,
+                lastName: user.lastname,
+                email: user.email,
+                autoGeneratePassword: true, // true by default when editing
+                overridePasswordPolicy: false,
+                office: 'Head Office', // Default placeholder
+                staff: user.staffId ? user.staffId.toString() : ''
+              });
+              this.togglePasswordFields();
+              this.cdr.detectChanges();
+            },
+            error: (err) => {
+              console.error('Failed to load user for edit:', err);
+            }
+          });
+        } else {
+          this.availableRoles = this.allRoles.map(r => r.name);
+          this.selectedRoles = [];
+          this.togglePasswordFields();
+        }
+      },
+      error: (err) => {
+        console.error('Failed to load roles:', err);
+      }
     });
   }
 
@@ -122,21 +146,9 @@ export class UserFormComponent implements OnInit {
     this.selectedSelected = [];
   }
 
-  getRoleName(roleId: number | undefined): string {
-    if (roleId === 1) return 'Super user';
-    if (roleId === 2) return 'Read only';
-    return 'Tellers';
-  }
-
-  getRoleIdFromName(roleName: string): number {
-    if (roleName === 'Super user') return 1;
-    if (roleName === 'Read only') return 2;
-    return 3;
-  }
-
   onSubmit(): void {
     this.isSubmitted = true;
-    
+
     // Validate roles selection
     if (this.selectedRoles.length === 0) {
       return;
@@ -155,30 +167,40 @@ export class UserFormComponent implements OnInit {
     }
 
     const selectedRoleName = this.selectedRoles[0];
-    const userPayload: User = {
-      firstname: formVal.firstName,
-      lastname: formVal.lastName,
-      email: formVal.email || `${formVal.username}@tufu.com`, // fallback email if left blank
-      roleId: this.getRoleIdFromName(selectedRoleName),
-      enabled: true,
-      username: formVal.username,
-      password: formVal.autoGeneratePassword ? '123' : formVal.password,
-      isLock: this.existingUser ? this.existingUser.isLock : false,
-      StaffId: formVal.staff ? Number(formVal.staff) : undefined
-    };
-    
-    const request$ = this.isEditMode && this.userId
-      ? this.userService.updateUser(Number(this.userId), userPayload)
-      : this.userService.createUser(userPayload);
+    const matchedRole = this.allRoles.find(r => r.name === selectedRoleName);
 
-    request$.subscribe({
-      next: () => {
-        this.router.navigate(['/users']);
-      },
-      error: (err) => {
-        console.error('Error saving user:', err);
-      }
-    });
+    if (this.isEditMode && this.userId) {
+      const userPayload: User = {
+        firstname: formVal.firstName,
+        lastname: formVal.lastName,
+        email: formVal.email || `${formVal.username}@tufu.com`,
+        roleId: matchedRole ? matchedRole.id : undefined,
+        enabled: true,
+        username: formVal.username,
+        password: formVal.autoGeneratePassword ? '123' : formVal.password,
+        isLock: this.existingUser ? this.existingUser.isLock : false,
+        staffId: formVal.staff ? Number(formVal.staff) : undefined
+      };
+      this.userService.updateUser(Number(this.userId), userPayload).subscribe({
+        next: () => this.router.navigate(['/users']),
+        error: (err) => console.error('Error updating user:', err)
+      });
+    } else {
+      const createPayload: CreateUserRequest = {
+        username: formVal.username,
+        firstname: formVal.firstName,
+        lastname: formVal.lastName,
+        password: formVal.autoGeneratePassword ? '' : formVal.password,
+        email: formVal.email || `${formVal.username}@tufu.com`,
+        roleId: matchedRole ? matchedRole.id! : 0,
+        isGeneratePassword: formVal.autoGeneratePassword ?? false,
+        staffId: formVal.staff ? Number(formVal.staff) : 0
+      };
+      this.userService.createUser(createPayload).subscribe({
+        next: () => this.router.navigate(['/users']),
+        error: (err) => console.error('Error creating user:', err)
+      });
+    }
   }
 }
 

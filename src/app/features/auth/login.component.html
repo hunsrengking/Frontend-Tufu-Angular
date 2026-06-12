@@ -1,4 +1,9 @@
 <div class="login-container">
+  <!-- Error Alert top right -->
+  <div *ngIf="errorMessage" class="error-alert">
+    <i class="fas fa-exclamation-circle"></i> {{ errorMessage }}
+  </div>
+
   <!-- Language top right, outside login form -->
   <div class="language-selector">
     <label for="language">Change language:</label>
@@ -12,51 +17,31 @@
     <div class="login-left">
       <!-- Logo center -->
       <div class="logo-box">
-        <img src="logo-tufu.png" alt="TUFU Logo" class="logo-img" />
+        <img src="assets/logo/logo-tufu.png" alt="TUFU Logo" class="logo-img" />
       </div>
 
       <div class="title">Login</div>
       <br />
 
       <form id="loginForm" (ngSubmit)="login()">
-        <div *ngIf="errorMessage" class="error-alert">
-          <i class="fas fa-exclamation-circle"></i> {{ errorMessage }}
-        </div>
 
         <div class="input-box">
           <i class="fas fa-user input-icon"></i>
-          <input
-            type="text"
-            class="form-control"
-            id="username"
-            name="username"
-            [(ngModel)]="username"
-            placeholder="Username"
-            required
-          />
+          <input type="text" class="form-control" id="username" name="username" [(ngModel)]="username"
+            placeholder="Username" required />
         </div>
 
         <div class="input-box">
           <i class="fas fa-lock input-icon"></i>
-          <input
-            type="password"
-            class="form-control"
-            id="password"
-            name="password"
-            [(ngModel)]="password"
-            placeholder="Password"
-            required
-          />
+          <input type="password" class="form-control" id="password" name="password" [(ngModel)]="password"
+            placeholder="Password" required />
         </div>
 
         <div class="text-center">
-          <button type="submit" class="btn btn-primary" id="loginBtn">
+          <button type="submit" class="btn btn-primary" id="loginBtn" [disabled]="isLoading">
             <span class="btn-text">Login</span>
-            <span
-              class="spinner-border spinner-border-sm d-none"
-              role="status"
-              aria-hidden="true"
-            ></span>
+            <span class="spinner-border spinner-border-sm" [class.d-none]="!isLoading" role="status"
+              aria-hidden="true"></span>
           </button>
         </div>
       </form>

@@ -69,6 +69,8 @@ body {
   width: 150px;
   height: 130px;
   object-fit: contain;
+  display: block;
+  margin: 0 auto;
 }
 
 .title {
@@ -100,7 +102,7 @@ body {
 .input-icon {
   position: absolute;
   left: 10px;
-  top: 50%;
+  top: 30%;
   transform: translateY(-50%);
   color: #132d65;
 }
@@ -144,15 +146,31 @@ body {
 }
 
 .error-alert {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  z-index: 1000;
   background-color: #fee2e2;
   border: 1px solid #fca5a5;
   color: #b91c1c;
-  padding: 10px 15px;
-  border-radius: 6px;
-  margin-bottom: 15px;
-  font-size: 0.9rem;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 0.95rem;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  animation: slideInRight 0.3s ease-out;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
 }
 

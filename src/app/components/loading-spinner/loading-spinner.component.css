@@ -1,0 +1,54 @@
+/* ── Spinner wrapper — no overlay, no background ── */
+.spinner-wrapper {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  pointer-events: none;
+}
+
+/* ── Rings ── */
+.spinner-ring {
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  border-top-color: #6366f1;
+  border-right-color: #818cf8;
+  animation: spinCW 1s linear infinite;
+}
+
+.spinner-ring.inner {
+  width: 52px;
+  height: 52px;
+  border-top-color: #a78bfa;
+  border-right-color: transparent;
+  border-bottom-color: #c4b5fd;
+  animation: spinCCW 0.8s linear infinite;
+}
+
+@keyframes spinCW  { to { transform: rotate(360deg);  } }
+@keyframes spinCCW { to { transform: rotate(-360deg); } }
+
+/* ── Centre dot ── */
+.spinner-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #6366f1;
+  box-shadow: 0 0 12px 4px rgba(99, 102, 241, 0.6);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1);   opacity: 1;   }
+  50%       { transform: scale(1.5); opacity: 0.6; }
+}

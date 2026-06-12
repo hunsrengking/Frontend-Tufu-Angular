@@ -5,7 +5,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
     providedIn: 'root'
 })
 export class ApiService {
-    private apiUrl = 'http://localhost:8080/api';
+    private apiUrl = 'http://192.168.100.149:8080/api';
 
     constructor(private http: HttpClient) { }
 
